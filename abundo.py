@@ -43,23 +43,36 @@ def veranstaltungen_laden():
 
     bereich = titel.parent
 
-    events = {}
+     events = {}
 
-    for element in bereich.find_all_next(["h3"]):
+    # Suche nach Überschriften hinter dem Berlin-Abschnitt
+    for element in titel.find_all_next(
+        ["h2", "h3", "h4"]
+    ):
         name = element.get_text(" ", strip=True)
+
+        # Ende der Berliner Veranstaltungsliste
+        if "Wie funktioniert es" in name:
+            break
+
+        if "Was willst du heute erleben" in name:
+            break
 
         if not name:
             continue
 
-        # Begrenzung auf die erste Berliner Eventliste
+        if "Neue Events in Berlin" in name:
+            continue
+
+        events[name] = name
+
         if len(events) >= 9:
             break
 
-        if name not in events:
-            events[name] = name
-
     if not events:
-        raise RuntimeError("Keine Veranstaltungen gefunden")
+        raise RuntimeError(
+            "Keine Veranstaltungsüberschriften gefunden"
+        )
 
     return events
 
