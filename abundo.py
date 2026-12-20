@@ -41,10 +41,7 @@ def veranstaltungen_laden():
     if not titel:
         raise RuntimeError("Berliner Eventliste nicht gefunden")
 
-    bereich = titel.find_parent(["h1", "h2", "h3", "h4"])
-
-    if not bereich:
-        raise RuntimeError("Eventbereich nicht gefunden")
+    bereich = titel.parent
 
     events = {}
 
