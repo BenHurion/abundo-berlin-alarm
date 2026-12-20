@@ -42,7 +42,12 @@ def veranstaltungen_laden():
         raise RuntimeError("Berliner Eventliste nicht gefunden")
 
     bereich = titel.parent
-
+    print("HTML-DIAGNOSE:")
+    for element in soup.find_all(["h1", "h2", "h3", "h4"]):
+        print(
+            element.name,
+            repr(element.get_text(" ", strip=True)[:120])
+        )
     events = {}
 
     # Suche nach Überschriften hinter dem Berlin-Abschnitt
