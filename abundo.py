@@ -43,7 +43,7 @@ def veranstaltungen_laden():
 
     bereich = titel.parent
 
-     events = {}
+    events = {}
 
     # Suche nach Überschriften hinter dem Berlin-Abschnitt
     for element in titel.find_all_next(
